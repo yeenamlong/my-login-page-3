@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Knight Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(45deg, #0f0f13, #1a1a24, #0d0d12, #2d1b1b);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .particles {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #ff4500;
+            box-shadow: 0 0 10px #ff4500, 0 0 20px #ff0000;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .container {
+            background: rgba(15, 15, 20, 0.85);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.9), 0 0 15px rgba(139, 0, 0, 0.4);
+            border: 1px solid #333;
+            width: 350px;
+            text-align: center;
+            z-index: 2;
+            backdrop-filter: blur(5px);
+            animation: pulseBox 4s infinite alternate;
+        }
+
+        @keyframes pulseBox {
+            0% { box-shadow: 0 0 30px rgba(0,0,0,0.9), 0 0 15px rgba(139,0,0,0.2); }
+            100% { box-shadow: 0 0 30px rgba(0,0,0,0.9), 0 0 25px rgba(139,0,0,0.6); }
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #a8a8b3;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 5px;
+            outline: none;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: #8b0000;
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: linear-gradient(90deg, #3a0000, #8b0000);
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #5c0000, #a10000);
+            box-shadow: 0 0 15px #8b0000;
+        }
+
+        .error {
+            color: #ff4d4d;
+            margin-top: 15px;
+            font-size: 14px;
+            display: none;
+        }
+
+        #welcome-screen {
+            display: none;
+            animation: fadeIn 1s ease-in;
+        }
+
+        #welcome-screen h1 {
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        #welcome-screen p {
+            color: #a8a8b3;
+            font-size: 18px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <!-- หน้า Login -->
+    <div class="container" id="login-screen">
+        <h2>Knight's Gate</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="checkLogin()">Unlock</button>
+        <p class="error" id="error-msg">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง!</p>
+    </div>
+
+    <!-- หน้าต้อนรับ -->
+    <div class="container" id="welcome-screen">
+        <h1>สวัสดี</h1>
+        <p>ผมนาย ยี่ นำหลง ม.6/6 เลขที่3</p>
+    </div>
+
+    <script>
+        // สร้างเอฟเฟกต์สะเก็ดไฟ
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            let particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // ดักจับการกดปุ่ม Enter บนคีย์บอร์ด
+        document.getElementById("username").addEventListener("keydown", function(event) {
+            if (event.key === "Enter") { checkLogin(); }
+        });
+        document.getElementById("password").addEventListener("keydown", function(event) {
+            if (event.key === "Enter") { checkLogin(); }
+        });
+
+        // ฟังก์ชันเช็คระบบ Login
+        function checkLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const errorMsg = document.getElementById('error-msg');
+
+            if (user === 'admin' && pass === '123456') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('welcome-screen').style.display = 'block';
+                errorMsg.style.display = 'none';
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
